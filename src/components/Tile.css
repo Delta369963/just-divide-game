@@ -1,0 +1,111 @@
+.tile {
+  width: 100%;
+  height: 100%;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: grab;
+  position: relative;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+  user-select: none;
+  box-shadow: 0 4px 0 rgba(0,0,0,0.25), inset 0 2px 4px rgba(255,255,255,0.4);
+}
+
+.tile:active {
+  cursor: grabbing;
+  transform: scale(0.95);
+}
+
+.tile__number {
+  font-family: 'Fredoka One', cursive;
+  font-size: clamp(16px, 3vw, 28px);
+  font-weight: 400;
+  color: white;
+  text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+  letter-spacing: 0.02em;
+  line-height: 1;
+}
+
+/* Color variants */
+.tile--red {
+  background: linear-gradient(145deg, #e84040, #c42020);
+  border: 3px solid #a01010;
+  box-shadow: 0 4px 0 #8a0a0a, inset 0 2px 4px rgba(255,120,120,0.5);
+}
+
+.tile--orange {
+  background: linear-gradient(145deg, #f5a020, #e07810);
+  border: 3px solid #c06010;
+  box-shadow: 0 4px 0 #a04c00, inset 0 2px 4px rgba(255,200,100,0.5);
+}
+
+.tile--yellow {
+  background: linear-gradient(145deg, #f0d020, #d4b010);
+  border: 3px solid #b09000;
+  box-shadow: 0 4px 0 #907800, inset 0 2px 4px rgba(255,240,140,0.5);
+}
+.tile--yellow .tile__number { color: #7a4800; text-shadow: 0 1px 2px rgba(255,200,0,0.4); }
+
+.tile--green {
+  background: linear-gradient(145deg, #40c878, #28a058);
+  border: 3px solid #189040;
+  box-shadow: 0 4px 0 #107030, inset 0 2px 4px rgba(150,255,200,0.5);
+}
+
+.tile--purple {
+  background: linear-gradient(145deg, #a040e0, #8020c0);
+  border: 3px solid #6010a0;
+  box-shadow: 0 4px 0 #480888, inset 0 2px 4px rgba(200,150,255,0.5);
+}
+
+.tile--blue {
+  background: linear-gradient(145deg, #40a8f0, #2080d0);
+  border: 3px solid #1060b0;
+  box-shadow: 0 4px 0 #084890, inset 0 2px 4px rgba(150,220,255,0.5);
+}
+
+/* Shine effect */
+.tile::before {
+  content: '';
+  position: absolute;
+  top: 6px;
+  left: 6px;
+  width: 8px;
+  height: 5px;
+  background: rgba(255,255,255,0.7);
+  border-radius: 50%;
+}
+
+.tile::after {
+  content: '';
+  position: absolute;
+  bottom: 8px;
+  right: 8px;
+  width: 6px;
+  height: 4px;
+  background: rgba(255,255,255,0.4);
+  border-radius: 50%;
+}
+
+.tile--dragging {
+  opacity: 0.5;
+}
+
+.tile--hint {
+  animation: hint-pulse 1s infinite;
+}
+
+@keyframes hint-pulse {
+  0%, 100% { box-shadow: 0 0 0 3px rgba(255,255,100,0.6); }
+  50% { box-shadow: 0 0 0 6px rgba(255,255,100,0.9); }
+}
+
+@keyframes tile-place {
+  0% { transform: scale(1.3); opacity: 0.7; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+.tile--placed {
+  animation: tile-place 0.2s ease-out;
+}

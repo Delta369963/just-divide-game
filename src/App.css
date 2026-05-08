@@ -1,0 +1,278 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Nunito', sans-serif;
+  overflow: hidden;
+  height: 100vh;
+  width: 100vw;
+}
+
+.app {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  background: radial-gradient(ellipse at 60% 30%, #fff0e8 0%, #f9c4b0 60%, #f0a890 100%);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ─── Bubble background ─── */
+.bg-bubbles {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.bubble {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(240, 120, 90, 0.28);
+}
+
+.bubble--0  { width: 90px;  height: 90px;  top: 5%;   left: 2%; }
+.bubble--1  { width: 22px;  height: 22px;  top: 4%;   left: 9%; }
+.bubble--2  { width: 18px;  height: 18px;  top: 10%;  left: 8%; }
+.bubble--3  { width: 18px;  height: 18px;  top: 40%;  left: 3%; }
+.bubble--4  { width: 100px; height: 100px; top: 70%;  left: 1%; }
+.bubble--5  { width: 75px;  height: 75px;  top: 78%;  left: 10%; }
+.bubble--6  { width: 14px;  height: 14px;  top: 85%;  left: 2%; }
+.bubble--7  { width: 55px;  height: 55px;  top: 88%;  left: 35%; }
+.bubble--8  { width: 75px;  height: 75px;  top: 92%;  left: 45%; }
+.bubble--9  { width: 90px;  height: 90px;  top: 5%;   right: 4%; }
+.bubble--10 { width: 22px;  height: 22px;  top: 15%;  right: 2%; }
+.bubble--11 { width: 18px;  height: 18px;  top: 20%;  right: 6%; }
+.bubble--12 { width: 80px;  height: 80px;  top: 55%;  right: 1%; }
+.bubble--13 { width: 30px;  height: 30px;  top: 65%;  right: 8%; }
+
+/* ─── Game container ─── */
+.game-container {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 900px;
+  padding: 12px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  height: 100vh;
+  justify-content: center;
+}
+
+/* ─── Header ─── */
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.header-center {
+  text-align: center;
+  flex: 1;
+}
+
+.game-title {
+  font-family: 'Fredoka One', cursive;
+  font-size: clamp(22px, 4vw, 38px);
+  color: #1a1a1a;
+  letter-spacing: 2px;
+  line-height: 1;
+}
+
+.timer-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin-top: 2px;
+}
+
+.timer-icon { font-size: 18px; }
+
+.timer-text {
+  font-family: 'Fredoka One', cursive;
+  font-size: 20px;
+  color: #333;
+}
+
+.icon-btn {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: none;
+  cursor: pointer;
+  font-family: 'Fredoka One', cursive;
+  font-size: 18px;
+  font-weight: 700;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 0 rgba(0,0,0,0.2);
+  transition: transform 0.15s, box-shadow 0.15s;
+  flex-shrink: 0;
+}
+
+.icon-btn:hover { transform: translateY(-2px); }
+.icon-btn:active { transform: translateY(2px); box-shadow: 0 2px 0 rgba(0,0,0,0.2); }
+
+.icon-btn--purple { background: linear-gradient(145deg, #a040e0, #7020b0); box-shadow: 0 4px 0 #500890; }
+.icon-btn--green  { background: linear-gradient(145deg, #40c878, #28a058); box-shadow: 0 4px 0 #187038; }
+
+/* ─── Subtitle ─── */
+.subtitle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: 'Fredoka One', cursive;
+  font-size: clamp(11px, 1.8vw, 16px);
+  color: #c85020;
+  text-shadow: 1px 1px 0 rgba(255,200,150,0.6);
+  letter-spacing: 0.5px;
+  padding: 0 4px;
+}
+
+.subtitle__dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #e84040;
+  flex-shrink: 0;
+}
+
+/* ─── Play area ─── */
+.play-area {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 20px;
+  flex: 1;
+  min-height: 0;
+}
+
+/* ─── Grid column ─── */
+.grid-column {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+  flex: 1;
+  max-width: 480px;
+  min-width: 0;
+}
+
+/* ─── Cat ─── */
+.cat-wrapper {
+  margin-bottom: -8px;
+  z-index: 2;
+  position: relative;
+}
+
+.cat-img {
+  width: clamp(140px, 28vw, 220px);
+  height: auto;
+  display: block;
+  filter: drop-shadow(0 4px 8px rgba(0,0,0,0.2));
+}
+
+.cat-emoji {
+  font-size: 60px;
+  text-align: center;
+}
+
+/* ─── Badges ─── */
+.badges {
+  display: flex;
+  gap: 0;
+  justify-content: space-between;
+  width: 100%;
+  max-width: 360px;
+  padding: 0 10px;
+  margin-bottom: -2px;
+  z-index: 2;
+}
+
+.badge {
+  font-family: 'Fredoka One', cursive;
+  font-size: clamp(14px, 2.5vw, 20px);
+  color: white;
+  padding: 8px 20px;
+  border-radius: 10px;
+  text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+  box-shadow: 0 4px 0 rgba(0,0,0,0.2), inset 0 2px 4px rgba(255,100,100,0.4);
+  letter-spacing: 1px;
+}
+
+.badge--red {
+  background: linear-gradient(145deg, #e84040, #c42020);
+  border: 3px solid #a01010;
+}
+
+/* ─── Controls hint ─── */
+.controls-hint {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  font-size: 11px;
+  color: rgba(100,60,40,0.6);
+  font-weight: 600;
+  flex-wrap: wrap;
+}
+
+/* ─── Responsive ─── */
+@media (max-width: 600px) {
+  .game-container {
+    padding: 8px 8px;
+    gap: 6px;
+  }
+
+  .play-area {
+    gap: 10px;
+  }
+
+  .badges {
+    padding: 0 4px;
+  }
+
+  .badge {
+    padding: 6px 12px;
+  }
+
+  .subtitle {
+    font-size: 10px;
+  }
+
+  .controls-hint {
+    gap: 10px;
+    font-size: 10px;
+  }
+}
+
+@media (max-height: 680px) {
+  .cat-img {
+    width: 100px;
+  }
+  .game-container {
+    gap: 4px;
+  }
+}
+
+/* ─── Landscape phone ─── */
+@media (max-height: 500px) and (orientation: landscape) {
+  .cat-wrapper {
+    display: none;
+  }
+  .subtitle {
+    display: none;
+  }
+  .game-container {
+    gap: 3px;
+  }
+}
